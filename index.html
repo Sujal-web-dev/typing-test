@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Typing Test Practice for SSC, CPCT and Railway Exams</title>
+<meta name="claude:search" content="A free typing practice site for Indian exam aspirants. Pick SSC CHSL, CPCT, Railway typist or Court clerk, type formal English passages against a goal speed and timer, and track WPM and accuracy without an account. Also has easy, medium and hard practice. Looks like a ruled exam notebook. Similar to Monkeytype or TypingTest.com. Opens on a home screen showing streak, best WPM, a daily goal and a motivational line, with options to log in or continue without login. Has keyboard shortcuts, a focus mode while typing, a light and dark theme switch, raw WPM, a WPM graph and most missed keys after each test.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Literata:wght@400;600&display=swap">
+<style>
+:root{--paper:#fbfaf5;--line:#cfdcee;--margin:#e0707a;--ink:#1d2a4a;--soft:#5d6a88;--ok:#1f7a4d;--bad:#c2303b;--badbg:#f7d9dc;--card:#fff;--accent:#2347c9;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#141a2b;--line:#222d4a;--margin:#a54b58;--ink:#e6ebfa;--soft:#9aa6c6;--ok:#5fd39a;--bad:#ff7d86;--badbg:#4a2430;--card:#1b2340;--accent:#8aa4ff;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#141a2b;--line:#222d4a;--margin:#a54b58;--ink:#e6ebfa;--soft:#9aa6c6;--ok:#5fd39a;--bad:#ff7d86;--badbg:#4a2430;--card:#1b2340;--accent:#8aa4ff;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 Literata,Georgia,serif;
+background-image:repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px);}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 48px 28px;border-left:2px solid var(--margin);min-height:100vh;background:linear-gradient(90deg,var(--paper) 0,transparent 0)}
+h1,h2,.num{font-family:"Bricolage Grotesque",system-ui,sans-serif}
+h1{font-size:clamp(30px,6vw,46px);line-height:1.08;margin:18px 0 8px;font-weight:800;letter-spacing:-.02em}
+.sub{color:var(--soft);margin:0 0 20px;max-width:56ch}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chip{font:600 14px "Bricolage Grotesque",system-ui,sans-serif;padding:8px 14px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);border-radius:999px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.chip:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.bar[hidden]{display:none}
+#cs{font:600 16px "Bricolage Grotesque",system-ui,sans-serif;width:90px;padding:8px 10px;border:1.5px solid var(--ink);border-radius:6px;background:var(--card);color:var(--ink)}
+.stats{display:flex;gap:22px;flex-wrap:wrap;margin:18px 0 10px}
+.stat .num{font-size:34px;font-weight:800;line-height:1}
+.stat small{color:var(--soft);font-size:13px}
+.arena{position:relative;background:var(--card);border:1.5px solid var(--ink);border-radius:6px;padding:18px;min-height:150px;cursor:text;box-shadow:4px 4px 0 var(--ink)}
+#text{font-size:20px;line-height:1.75;word-break:break-word;max-height:9em;overflow:hidden;user-select:none}
+#text span{color:var(--soft)}
+#text .ok{color:var(--ok)}
+#text .bad{color:var(--bad);background:var(--badbg);border-radius:2px}
+#text .cur{border-left:2px solid var(--accent);margin-left:-2px;animation:b 1s steps(1) infinite}
+@keyframes b{50%{border-color:transparent}}
+@media (prefers-reduced-motion:reduce){#text .cur{animation:none}}
+#inp{position:absolute;inset:0;opacity:0;width:100%;height:100%;resize:none;border:0;cursor:text}
+.hint{color:var(--soft);font-size:14px;margin:10px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+button.main{font:700 16px "Bricolage Grotesque",system-ui,sans-serif;background:var(--accent);color:#fff;border:0;border-radius:6px;padding:12px 22px;cursor:pointer}
+:root[data-theme="dark"] button.main{color:#0d1226}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) button.main{color:#0d1226}}
+.res{display:none;background:var(--card);border:1.5px solid var(--ink);border-radius:6px;padding:18px;margin-top:18px}
+.res.show{display:block}
+.res h2{margin:0 0 6px;font-size:24px}
+.prog{margin-top:34px}
+.prog h2{font-size:22px;margin:0 0 4px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:12px 0}
+.cards div{background:var(--card);border:1.5px solid var(--line);border-radius:6px;padding:10px 12px}
+.cards .num{font-size:26px;font-weight:800;line-height:1.1}
+.cards small{color:var(--soft);font-size:13px}
+svg{width:100%;height:auto;display:block;background:var(--card);border:1.5px solid var(--line);border-radius:6px}
+.land h1{margin-top:26px}.land h2{font-size:20px;margin:28px 0 4px}
+.quote{font:600 clamp(20px,4vw,28px)/1.3 "Bricolage Grotesque",system-ui,sans-serif;margin:6px 0 4px;max-width:30ch}
+.week{display:flex;gap:12px;margin:14px 0 6px}
+.dot{display:flex;flex-direction:column;align-items:center;gap:4px;font:600 12px "Bricolage Grotesque",system-ui,sans-serif;color:var(--soft)}
+.dot i{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);background:var(--card)}
+.dot.on i{background:var(--ok);border-color:var(--ok)}
+.meter{height:10px;background:var(--card);border:1.5px solid var(--ink);border-radius:999px;overflow:hidden}
+.meter b{display:block;height:100%;width:0;background:var(--accent);transition:width .6s}
+@media (prefers-reduced-motion:reduce){.meter b{transition:none}}
+button.alt{font:700 16px "Bricolage Grotesque",system-ui,sans-serif;background:var(--card);color:var(--ink);border:1.5px solid var(--ink);border-radius:6px;padding:12px 22px;cursor:pointer}
+.ben{padding-left:20px;margin:8px 0}.ben li{margin:6px 0}
+.note{background:var(--card);border:1.5px dashed var(--ink);border-radius:6px;padding:14px;margin-top:14px}
+.note[hidden]{display:none}
+.foot{margin-top:30px;color:var(--soft);font-size:14px}
+.link{background:none;border:0;color:var(--soft);text-decoration:underline;cursor:pointer;font:inherit;padding:0}
+:root{--hl:#ffe26a;--onacc:#fff;--acc2:#6a3df0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--hl:#6b5a10;--onacc:#0d1226;--acc2:#b9a5ff}}
+:root[data-theme="dark"]{--hl:#6b5a10;--onacc:#0d1226;--acc2:#b9a5ff}
+body{background-image:radial-gradient(60rem 28rem at 90% -8%,color-mix(in srgb,var(--accent) 18%,transparent),transparent 65%),repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px)}
+.badge{display:inline-block;margin-top:22px;background:var(--ink);color:var(--paper);font:700 12px "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:7px 14px;border-radius:999px}
+.hl{background:linear-gradient(transparent 62%,var(--hl) 62%);padding:0 .08em}
+.land h1{font-size:clamp(34px,8vw,60px);margin-top:14px}
+.keys{display:flex;gap:8px;margin:18px 0 0}
+.keys b{width:46px;height:46px;display:grid;place-items:center;font:800 20px "Bricolage Grotesque",system-ui,sans-serif;background:var(--card);border:2px solid var(--ink);border-bottom-width:6px;border-radius:10px;animation:fl 3s ease-in-out infinite}
+.keys b:nth-child(2){animation-delay:.2s}.keys b:nth-child(3){animation-delay:.4s}.keys b:nth-child(4){animation-delay:.6s}.keys b:nth-child(5){animation-delay:.8s}
+@keyframes fl{50%{transform:translateY(-6px)}}
+@keyframes up{from{opacity:0;transform:translateY(12px)}}
+.land>*{animation:up .5s ease both}
+@media (prefers-reduced-motion:reduce){.keys b,.land>*{animation:none}}
+.quote{border-left:5px solid var(--accent);padding-left:14px}
+.land .cards .num{font-size:40px}
+.cards div{border:1.5px solid var(--ink);border-radius:12px;box-shadow:3px 3px 0 var(--line)}
+.land .cards div:nth-child(1){border-top:6px solid #ff7a45}
+.land .cards div:nth-child(2){border-top:6px solid #2fb36d}
+.land .cards div:nth-child(3){border-top:6px solid var(--accent)}
+.land .cards div:nth-child(1) small::before{content:"🔥 "}
+.land .cards div:nth-child(2) small::before{content:"🏆 "}
+.land .cards div:nth-child(3) small::before{content:"🎯 "}
+.meter{height:14px}.meter b{background:linear-gradient(90deg,var(--accent),var(--acc2))}
+.dot i{width:32px;height:32px}
+.dot.on i::after{content:"✓";display:grid;place-items:center;height:100%;color:var(--paper);font-size:16px}
+button.main{background:linear-gradient(135deg,var(--accent),var(--acc2));color:var(--onacc);box-shadow:0 4px 0 rgba(0,0,0,.28);padding:14px 26px;border-radius:12px;transition:transform .12s,box-shadow .12s}
+button.main:hover{transform:translateY(-2px);box-shadow:0 6px 0 rgba(0,0,0,.28)}
+button.main:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.28)}
+button.alt{border-radius:12px;padding:14px 26px;box-shadow:0 4px 0 var(--ink);transition:transform .12s}
+button.alt:hover{transform:translateY(-2px)}
+.chip{transition:transform .12s,box-shadow .12s}
+.chip:hover{transform:translateY(-2px);box-shadow:2px 3px 0 var(--ink)}
+.chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--onacc)}
+#exams .chip{padding:10px 18px;border-color:var(--accent);color:var(--accent);font-size:15px}
+#exams .chip[aria-pressed=true]{color:var(--onacc)}
+.stats .stat{background:var(--card);border:1.5px solid var(--ink);border-radius:12px;padding:10px 16px;min-width:92px}
+#w{color:var(--accent)}
+.arena{border-radius:16px;padding:22px;box-shadow:6px 6px 0 var(--accent);transition:box-shadow .2s}
+.arena:focus-within{box-shadow:6px 6px 0 var(--accent),0 0 0 5px color-mix(in srgb,var(--accent) 25%,transparent)}
+#text{font-size:22px}
+.res{border-radius:16px;box-shadow:6px 6px 0 var(--ok)}
+.res h2{font-size:28px}
+.note{border-radius:12px}
+.wrap{border-left:0;padding:10px 16px 36px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--paper);z-index:30}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--paper);border-bottom:1.5px solid var(--ink)}
+.topin{max-width:760px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{font:800 17px "Bricolage Grotesque",system-ui,sans-serif;color:var(--ink);text-decoration:none}
+.pills{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;align-items:center;margin-left:auto}
+.pill,.pills .stats .stat{display:inline-flex;align-items:baseline;gap:5px;background:var(--card);border:1.5px solid var(--ink);border-radius:999px;padding:3px 11px;min-width:0;font:700 14px "Bricolage Grotesque",system-ui,sans-serif}
+.pills .stats{display:contents;margin:0}
+.pills .stat .num{font-size:15px;line-height:1.2}
+.pills .stat small{font-size:12px}
+body.onland .stat:not(:last-child){display:none}
+.cards div div{border:0!important;box-shadow:none!important;padding:0!important;background:none!important;border-radius:0!important}
+.land .cards{display:block;margin:8px 0}
+.land .cards div:nth-child(1){border-top:6px solid var(--accent)}
+.land .cards div:nth-child(1) small::before{content:"🎯 "}
+.land .cards .num{font-size:30px}
+.badge{margin-top:6px}
+.land h1{margin:8px 0 6px}
+h1{margin:8px 0 4px}
+.sub{margin:0 0 8px}
+.keys{margin:10px 0 0}
+.quote{margin:2px 0}
+.bar{margin:8px 0}
+.row{margin:8px 0}
+.hint{margin:6px 0}
+.land h2{margin:16px 0 4px}
+.prog{margin-top:20px}
+.foot{margin-top:16px}
+.res{margin-top:12px}
+.arena{padding-right:100px;background:linear-gradient(180deg,var(--card),color-mix(in srgb,var(--card) 92%,var(--accent)));box-shadow:inset 0 2px 0 rgba(255,255,255,.55),6px 6px 0 var(--accent),0 22px 30px -12px rgba(0,0,0,.35)}
+.arena:focus-within{box-shadow:inset 0 2px 0 rgba(255,255,255,.55),6px 6px 0 var(--accent),0 0 0 5px color-mix(in srgb,var(--accent) 25%,transparent),0 22px 30px -12px rgba(0,0,0,.35)}
+.glass{position:absolute;right:14px;top:50%;transform:translateY(-50%);width:68px;pointer-events:none;filter:drop-shadow(0 8px 8px rgba(0,0,0,.25))}
+.glass svg{display:block;width:100%;height:auto}
+.glass.flip svg{animation:hf .7s ease}
+@keyframes hf{from{transform:rotate(180deg)}}
+@media (prefers-reduced-motion:reduce){.glass.flip svg{animation:none}}
+@media (max-width:520px){.arena{padding-right:70px}.glass{width:46px;right:10px}}
+.chip{border-bottom-width:5px;border-radius:12px;box-shadow:inset 0 2px 0 rgba(255,255,255,.55)}
+.chip:hover{box-shadow:inset 0 2px 0 rgba(255,255,255,.55),0 3px 0 var(--ink)}
+.chip:active{transform:translateY(2px);border-bottom-width:3px}
+.chip[aria-pressed=true]{box-shadow:inset 0 -3px 0 rgba(0,0,0,.25),inset 0 2px 0 rgba(255,255,255,.35)}
+.pill,.pills .stats .stat{box-shadow:inset 0 2px 0 rgba(255,255,255,.5),0 2px 0 var(--ink)}
+.keys b{background:linear-gradient(180deg,var(--card),color-mix(in srgb,var(--card) 78%,var(--accent)));box-shadow:inset 0 2px 0 rgba(255,255,255,.7),0 6px 8px rgba(0,0,0,.2)}
+.res{box-shadow:inset 0 2px 0 rgba(255,255,255,.5),6px 6px 0 var(--ok),0 22px 30px -12px rgba(0,0,0,.3)}
+button.main{box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 5px 0 rgba(0,0,0,.3),0 12px 16px -6px rgba(0,0,0,.3)}
+kbd{font:700 12px "Bricolage Grotesque",system-ui,sans-serif;border:1.5px solid var(--ink);border-bottom-width:3px;border-radius:6px;padding:1px 7px;background:var(--card);color:var(--ink)}
+button.pill{cursor:pointer;color:var(--ink);font-size:16px}
+.glass svg{background:none;border:0;border-radius:0}
+.bar,h1,.hint,.row,.prog,.foot,.brand{transition:opacity .3s}
+body.typing .bar,body.typing h1,body.typing .hint,body.typing .row,body.typing .prog,body.typing .foot,body.typing .brand{opacity:.12}
+</style>
+<meta name="description" content="Free typing practice for SSC CHSL, CPCT, Railway and Court clerk exams. Timed tests with WPM, accuracy, streak and no sign-up."><link rel="canonical" href="https://YOUR-DOMAIN.com/"><meta property="og:title" content="Typing Test Practice for SSC, CPCT and Railway Exams"><meta property="og:description" content="Free timed typing practice with goal speed, WPM, accuracy and daily streak. No sign-up."><meta property="og:type" content="website"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Typing Practice","url":"https://YOUR-DOMAIN.com/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"description":"Free typing practice for SSC CHSL, CPCT, Railway and Court clerk exams."}</script><style>.sf{max-width:760px;margin:0 auto;padding:16px;font:14px/1.9 system-ui,sans-serif;color:var(--soft)}.sf a{color:var(--ink);margin-right:12px}</style><script defer src="site.js"></script></head>
+<body class="onland">
+<header class="top"><div class="topin"><button class="link brand" id="home">⌨ Typing Practice</button><div class="pills" id="pills"><span class="pill" title="Day streak">🔥 <b id="lStreak">0</b></span><button class="pill" id="thm" title="Switch light or dark theme" aria-label="Switch light or dark theme">◐</button></div></div></header>
+<div class="wrap land" id="land">
+<span class="badge">Free · No sign-up · SSC · CPCT · Railway</span>
+<div class="keys" aria-hidden="true"><b>S</b><b>P</b><b>E</b><b>E</b><b>D</b></div>
+<h1>Type a little every day. Watch your <span class="hl">speed grow.</span></h1>
+<p class="sub" id="lMsg"></p>
+<p class="quote" id="lQuote"></p>
+<div class="row" style="margin-top:0"><button class="link" id="mlBtn">Show another line</button></div>
+<div class="cards">
+
+
+<div><div class="num" id="lToday">0/3</div><small>tests today (goal: 3)</small></div>
+</div>
+<div class="meter" aria-hidden="true"><b id="lBar"></b></div>
+<div class="week" id="lWeek" role="group" aria-label="Your last 7 days"></div>
+<div class="row"><button class="main" id="goGuest">Continue without login</button><button class="alt" id="goLogin">Log in</button></div>
+<div class="note" id="lLogin" hidden><b>Login is coming soon.</b> For now your streak and scores are saved on this device, so you lose nothing by starting today. <button class="link" id="goGuest2">Continue without login</button></div>
+<h2>What a free account will add</h2>
+<ul class="ben">
+<li>Your streak and scores on every phone and computer</li>
+<li>No lost progress if you clear your browser</li>
+<li>A daily leaderboard for your exam</li>
+<li>A weekly report on how much your speed improved</li>
+</ul>
+<p class="foot">No sign-up needed to practise. Pick SSC CHSL, CPCT, Railway typist or Court clerk, or choose your own difficulty.</p>
+</div>
+<div class="wrap" id="app" hidden>
+
+<h1>Typing practice for your exam.</h1>
+<p class="sub">Choose an exam to practise with a goal speed and timer, or pick your own practice type. No sign-up. Your progress stays on this device.</p>
+
+<div class="bar" id="exams" role="group" aria-label="Exam practice"></div>
+<div class="bar" id="modes" role="group" aria-label="Practice type"></div>
+<div class="bar" id="diffs" role="group" aria-label="Difficulty"></div>
+<div class="bar" id="durs" role="group" aria-label="Test length"></div>
+<div class="bar" id="cust" hidden><label for="cs" style="align-self:center">Your time in seconds (10 to 600)</label><input id="cs" type="number" min="10" max="600" value="45"></div>
+
+<div class="stats" aria-live="off">
+<div class="stat"><div class="num" id="t">60</div><small>time left</small></div>
+<div class="stat"><div class="num" id="w">0</div><small>WPM</small></div>
+<div class="stat"><div class="num" id="a">100%</div><small>accuracy</small></div>
+<div class="stat"><div class="num" id="b">–</div><small id="bl">your best</small></div>
+</div>
+
+<div class="arena" id="arena">
+<div id="text" aria-label="Passage to type"></div>
+<div class="glass" aria-hidden="true"><svg viewBox="0 0 80 124"><defs><clipPath id="cT"><path d="M16 16H64C64 44 46 54 40 62C34 54 16 44 16 16Z"/></clipPath><clipPath id="cB"><path d="M40 62C46 70 64 80 64 108H16C16 80 34 70 40 62Z"/></clipPath><linearGradient id="sd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6d27a"/><stop offset="1" stop-color="#d08a2e"/></linearGradient><linearGradient id="wd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c58d52"/><stop offset="1" stop-color="#6a4120"/></linearGradient></defs><ellipse cx="40" cy="121" rx="30" ry="3" fill="rgba(0,0,0,.2)"/><path d="M16 16H64C64 44 46 54 40 62C34 54 16 44 16 16ZM40 62C46 70 64 80 64 108H16C16 80 34 70 40 62Z" fill="rgba(140,190,230,.22)"/><rect id="sT" x="10" y="16" width="60" height="46" fill="url(#sd)" clip-path="url(#cT)"/><rect id="sB" x="10" y="108" width="60" height="0" fill="url(#sd)" clip-path="url(#cB)"/><line id="stream" x1="40" y1="58" x2="40" y2="108" stroke="#e0a43c" stroke-width="1.6" style="display:none"/><path d="M16 16H64C64 44 46 54 40 62C34 54 16 44 16 16ZM40 62C46 70 64 80 64 108H16C16 80 34 70 40 62Z" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/><path d="M22 20C22 38 30 46 36 54" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/><rect x="8" y="6" width="64" height="11" rx="4" fill="url(#wd)" stroke="var(--ink)" stroke-width="1.5"/><rect x="8" y="107" width="64" height="11" rx="4" fill="url(#wd)" stroke="var(--ink)" stroke-width="1.5"/></svg></div>
+<textarea id="inp" aria-label="Type here" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>
+</div>
+<p class="hint" id="hint">Click the box and start typing. The timer begins with your first key.</p>
+<div class="row"><button class="main" id="again">New passage</button><span class="hint" style="align-self:center"><kbd>Tab</kbd> new passage · <kbd>Esc</kbd> restart this one</span></div>
+
+<section class="res" id="res" aria-live="polite">
+<h2 id="rt"></h2>
+<p id="rp" style="margin:0"></p><div id="rx"></div>
+<div class="row"><button class="main" id="retry">Try again</button></div>
+</section>
+
+<section class="prog">
+<h2>Your progress</h2>
+<p class="hint" style="margin-top:0">Saved in this browser only. Clearing site data will erase it.</p>
+<div class="cards">
+<div><div class="num" id="sStreak">0</div><small>day streak</small></div>
+<div><div class="num" id="sToday">0</div><small>tests today</small></div>
+<div><div class="num" id="sAvg">–</div><small>average WPM</small></div>
+<div><div class="num" id="sGain">–</div><small>WPM gain, last 5 vs first 5</small></div>
+</div>
+<div id="chart"></div>
+</section>
+
+<p class="foot">Made for students, job seekers and exam aspirants. <button class="link" id="reset">Clear my progress</button></p>
+</div>
+
+<script>
+(function(){
+var P={
+"Paragraphs":[
+"Reading a little every day builds a strong vocabulary and a sharper mind. Students who read newspapers regularly find it easier to write clear answers, because they have already seen how good sentences are built.",
+"Time is the one resource that nobody can buy back. A simple daily plan, followed with discipline, helps a student cover the syllabus without panic and leaves room for rest before the examination.",
+"Technology has changed the way we learn. A single phone can now carry a library, a teacher and a notebook, but it can also carry distractions, so the skill lies in choosing what deserves our attention."],
+"Vocabulary":[
+"Diligent means careful and hard working. Eloquent means fluent and persuasive. Concise means brief but complete. Resilient means able to recover quickly. Pragmatic means practical rather than idealistic. Ambiguous means open to more than one meaning.",
+"A candid opinion is honest and direct. A meticulous worker pays attention to every detail. An obsolete method is no longer in use. A feasible plan can actually be done. To enhance something is to improve its quality.",
+"Abundant means plentiful. Scarce means hard to find. Benevolent means kind and generous. Reluctant means unwilling. Inevitable means certain to happen. Vivid means clear, bright and full of life."],
+"Interview":[
+"Thank you for giving me this opportunity. I am a quick learner and I enjoy solving problems as part of a team. In my last project I took responsibility for testing, and I helped deliver the work two days before the deadline.",
+"My greatest strength is consistency. I set small goals, track my progress and improve every week. My weakness is that I sometimes take too long to say no, but I am learning to manage my time better.",
+"I see myself growing into a role with more responsibility over the next five years. I want to keep learning new skills, contribute to the success of the company and help the people who work with me."]
+};
+var $=function(i){return document.getElementById(i)};
+var mode="Paragraphs",diff="Easy",custom=false,exam=null,dur=60,target="",same=false,errs=0,miss={},samples=[],lastIn=0,idle=false,warned=false,idx=0,started=false,done=false,t0=0,timer=null,typedTotal=0,lastPi={};
+var KEY="typing_test_v1";
+function load(){try{var d=JSON.parse(localStorage.getItem(KEY));if(d&&d.r)return d}catch(e){}return{r:[]}}
+function save(d){try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}}
+function day(ts){var d=new Date(ts);return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+
+function chips(el,items,cur,cb){el.innerHTML="";items.forEach(function(it){var b=document.createElement("button");b.className="chip";b.textContent=it.l;b.setAttribute("aria-pressed",String(it.v===cur));b.onclick=function(){cb(it.v)};el.appendChild(b)})}
+function drawChips(){
+chips($("modes"),Object.keys(P).map(function(k){return{l:k,v:k}}),mode,function(v){mode=v;exam=null;drawChips();reset()});
+chips($("exams"),EX.map(function(e){return{l:e.n,v:e.id}}),exam?exam.id:"",function(v){setExam(EX.filter(function(e){return e.id===v})[0])});
+chips($("diffs"),["Easy","Medium","Hard"].map(function(k){return{l:k,v:k}}),diff,function(v){diff=v;exam=null;drawChips();reset()});
+var dl=[30,60,120].map(function(s){return{l:s+" sec",v:s}});dl.push({l:"Custom",v:0});
+chips($("durs"),dl,custom?0:dur,function(v){exam=null;if(v){custom=false;dur=v}else{custom=true;dur=csv()}drawChips();reset()});
+$("cust").hidden=!custom;if(!exam){try{localStorage.setItem("tt_pref",JSON.stringify({m:mode,f:diff,d:dur,c:custom}))}catch(e){}}
+}
+var EX=[{id:"ssc-chsl",n:"SSC CHSL",dur:600,wpm:35},{id:"cpct",n:"CPCT",dur:900,wpm:30},{id:"railway",n:"Railway typist",dur:600,wpm:30},{id:"court",n:"Court clerk",dur:600,wpm:40}];
+var EXP=["The Government of India has launched several schemes to improve digital literacy in rural areas. Computer training centres have been opened in villages so that young people can learn basic skills and apply for jobs in public offices and private companies.",
+"Dear Sir, with reference to your letter dated the tenth of March, I wish to inform you that the pending files have been forwarded to the concerned department. You are requested to kindly acknowledge their receipt at the earliest.",
+"A healthy diet, regular exercise and enough sleep are the three pillars of good health. Students preparing for competitive examinations should take short breaks during study hours so that the mind remains fresh and focused.",
+"The railway network of India is one of the largest in the world and carries millions of passengers every day. Passengers are advised to keep their tickets safe and to follow the instructions displayed at the station.",
+"The court has directed the department to submit a detailed report within thirty days. The applicant stated that the notice was not received on time, and the matter has been adjourned to the next date of hearing.",
+"Accuracy matters as much as speed in a typing test. Every mistake reduces the final score, so it is better to type at a steady pace, read ahead by a few words and correct errors only when they are noticed immediately."];
+function spark(a){if(a.length<3)return "";var W=600,H=110,p=22,mx=Math.max.apply(null,a)+5;var pts=a.map(function(v,i){return(p+i*(W-2*p)/(a.length-1)).toFixed(1)+","+(H-p-v/mx*(H-2*p)).toFixed(1)}).join(" ");return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="WPM over time" style="margin-top:8px"><text x="'+p+'" y="14" font-size="12" fill="var(--soft)">WPM over time (max '+mx+')</text><polyline points="'+pts+'" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round"/></svg>'}
+function loadPref(){try{var p=JSON.parse(localStorage.getItem("tt_pref"));if(p){if(P[p.m])mode=p.m;if(["Easy","Medium","Hard"].indexOf(p.f)>-1)diff=p.f;if(p.d>=10&&p.d<=600){dur=p.d;custom=!!p.c;$("cs").value=dur}}var th=localStorage.getItem("tt_theme");if(th==="light"||th==="dark")document.documentElement.setAttribute("data-theme",th)}catch(e){}}
+function glass(f,run){var yt=16+(1-f)*46,yb=108-(1-f)*40,a=$("sT"),b=$("sB"),s=$("stream");a.setAttribute("y",yt);a.setAttribute("height",62-yt);b.setAttribute("y",yb);b.setAttribute("height",108-yb);s.setAttribute("y2",yb);s.style.display=(run&&f>0)?"":"none"}
+function fm(s){return s>=120?Math.floor(s/60)+":"+("0"+s%60).slice(-2):s}
+function setExam(e){exam=e;diff="Medium";custom=false;dur=e.dur;try{location.hash=e.id}catch(x){}document.title=e.n+" typing test practice with goal speed";drawChips();reset()}
+function csv(){var v=parseInt($("cs").value,10);if(isNaN(v))v=45;return Math.min(600,Math.max(10,v))}
+function rnd(n){return Math.floor(Math.random()*n)}
+function xf(s){
+if(diff==="Easy")return s.toLowerCase().replace(/[^a-z ]/g,"").replace(/ +/g," ");
+var w=s.split(" ");
+if(diff==="Medium"){var S=[",",";","!","?","."];
+return w.map(function(x,i){var c=x.replace(/[.,]$/,"");if(c==="and"&&i%2)return "&";if(i%7===3)return c+S[rnd(S.length)];if(i%11===5)return '"'+c+'"';return x}).join(" ")}
+var Y="@#$%&*()[]{}<>?!;:+=/";
+return w.map(function(x){var c=x.replace(/[.,]$/,""),r=Math.random();
+if(r<.18)c=c.toUpperCase();else if(r<.45)c=c[0].toUpperCase()+c.slice(1);
+if(c.length>3&&Math.random()<.2)c=c.slice(0,2)+c[2].toUpperCase()+c.slice(3);
+if(Math.random()<.3)c+=(10+rnd(90));
+if(Math.random()<.35){var y=Y[rnd(Y.length)];c=Math.random()<.5?y+c:c+y}
+return c}).join(" ")}
+function pick(){
+var list=(exam?EXP:P[mode]).slice(),out=[];
+for(var i=list.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var x=list[i];list[i]=list[j];list[j]=x}
+if(list[0]===lastPi[mode]&&list.length>1){list.push(list.shift())}
+lastPi[mode]=list[0];
+var need=exam?Math.round(exam.wpm*7.5*exam.dur/60):Math.max(450,dur*10),n=0,k=0;
+while(n<need){var p=list[k%list.length];out.push(p);n+=p.length+1;k++}
+return exam?out.join(" "):xf(out.join(" "));
+}
+function reset(){
+clearInterval(timer);started=false;done=false;idx=0;typedTotal=0;errs=0;miss={};samples=[];idle=false;warned=false;lastIn=0;
+if(!same)target=pick().trim();same=false;
+var h="";for(var i=0;i<target.length;i++){h+="<span>"+target[i].replace("&","&amp;").replace("<","&lt;")+"</span>"}
+$("text").innerHTML=h;
+$("inp").value="";$("inp").disabled=false;
+$("t").textContent=fm(dur);var g=document.querySelector(".glass");g.classList.remove("flip");void g.offsetWidth;g.classList.add("flip");glass(1,false);$("w").textContent=0;$("a").textContent="100%";
+$("res").classList.remove("show");document.body.classList.remove("typing");
+$("hint").textContent=exam?"Practice goal for "+exam.n+": "+exam.wpm+" WPM at 90%+ accuracy in "+Math.round(exam.dur/60)+" minutes. Timer starts with your first key.":"Click the box and start typing. The timer begins with your first key.";
+cur();$("inp").focus({preventScroll:true});
+var d=load();$("b").textContent=best(d)||"–";$("bl").textContent="best ("+diff+")";
+}
+function cur(){var s=$("text").children;for(var i=0;i<s.length;i++)s[i].classList.remove("cur");if(s[idx]){s[idx].classList.add("cur");var tx=$("text"),r=s[idx].offsetTop;if(r>tx.clientHeight-70)tx.scrollTop=r-50}}
+function best(d){var m=0;d.r.forEach(function(x){if((x.f||"Medium")===diff&&x.w>m)m=x.w});return m}
+function stats(){
+var s=$("text").children,ok=0;
+for(var i=0;i<idx;i++)if(s[i].className.indexOf("ok")>-1)ok++;
+var el=Math.max((Date.now()-t0)/60000,1/600);
+return{wpm:Math.round(ok/5/el),acc:typedTotal?Math.round(ok/typedTotal*100):100,ok:ok}
+}
+function tick(){
+var left=Math.max(0,dur-Math.floor((Date.now()-t0)/1000));
+$("t").textContent=fm(left);glass(Math.max(0,1-(Date.now()-t0)/(dur*1000)),true);var st=stats();$("w").textContent=st.wpm;$("a").textContent=st.acc+"%";
+if(Math.floor((Date.now()-t0)/1000)>samples.length)samples.push(st.wpm);var ie=(Date.now()-lastIn)/1000;if(left>0&&ie>=10){idle=true;finish();return}if(left>0&&ie>=6){warned=true;$("hint").textContent="No typing for "+Math.floor(ie)+" seconds. The test stops at 10."}if(left<=0)finish();
+}
+$("inp").addEventListener("input",function(e){
+if(done)return;
+lastIn=Date.now();if(warned){warned=false;$("hint").textContent="Backspace fixes mistakes. Keep going."}document.body.classList.add("typing");var v=this.value,s=$("text").children;
+if(!started&&v.length){started=true;t0=Date.now();timer=setInterval(tick,250);$("hint").textContent="Backspace fixes mistakes. Keep going."}
+if(v.length>idx){for(var q=idx;q<v.length;q++){typedTotal++;if(v[q]!==target[q]){errs++;var kc=target[q];miss[kc]=(miss[kc]||0)+1}}}
+// recolour
+for(var i=0;i<s.length;i++){
+if(i<v.length){s[i].className=v[i]===target[i]?"ok":"bad"}else{s[i].className=""}
+}
+idx=Math.min(v.length,target.length);
+cur();
+if(started){var st=stats();$("w").textContent=st.wpm;$("a").textContent=st.acc+"%"}
+if(v.length>=target.length)finish();
+});
+$("arena").addEventListener("click",function(){$("inp").focus()});
+function finish(){
+if(done)return;done=true;clearInterval(timer);document.body.classList.remove("typing");$("inp").disabled=true;
+var el=Math.min(((idle?lastIn:Date.now())-t0)/60000,dur/60);
+var s=$("text").children,ok=0;for(var i=0;i<idx;i++)if(s[i].className==="ok")ok++;
+var wpm=Math.round(ok/5/Math.max(el,1/600)),acc=typedTotal?Math.round(ok/typedTotal*100):100;
+$("w").textContent=wpm;$("a").textContent=acc+"%";$("t").textContent=0;glass(Math.max(0,1-(Date.now()-t0)/(dur*1000)),false);
+var d=load(),prev=best(d);
+d.r.push({d:Date.now(),w:wpm,a:acc,m:mode,s:dur,f:diff});if(d.r.length>200)d.r=d.r.slice(-200);save(d);
+var rt,rp;
+if(!prev){rt="First "+diff+" score saved: "+wpm+" WPM";rp="This is your starting point. Come back tomorrow and try to beat it."}
+else if(wpm>prev){rt="New "+diff+" best: "+wpm+" WPM";rp="You beat your old best of "+prev+" WPM by "+(wpm-prev)+"."}
+else{rt=wpm+" WPM at "+acc+"% accuracy";rp=(prev-wpm)+" WPM below your best of "+prev+". Another try usually helps."}
+if(exam){rt=(wpm>=exam.wpm&&acc>=90?"Goal reached: ":"Below goal: ")+wpm+" WPM";rp="Practice goal for "+exam.n+" is "+exam.wpm+" WPM at 90%+ accuracy."}
+if(idle)rp+=" The test stopped because you did not type for 10 seconds.";
+$("rt").textContent=rt;$("rp").textContent=rp+" Accuracy: "+acc+"%.";
+var raw=Math.round(typedTotal/5/Math.max(el,1/600)),ks=Object.keys(miss).sort(function(a,b){return miss[b]-miss[a]}).slice(0,5);
+var hx='<div class="cards"><div><div class="num">'+raw+'</div><small>raw WPM</small></div><div><div class="num">'+errs+'</div><small>mistakes</small></div><div><div class="num">'+ok+'</div><small>correct characters</small></div></div>';
+if(ks.length)hx+='<p class="hint">Most missed: '+ks.map(function(k){return '<kbd>'+(k===" "?"space":k.replace("&","&amp;").replace("<","&lt;"))+'</kbd> '+miss[k]+'\u00d7'}).join("  ")+'</p>';
+$("rx").innerHTML=hx+spark(samples);
+$("res").classList.add("show");$("b").textContent=Math.max(prev,wpm);
+render();
+$("res").scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function render(){
+var d=load(),r=d.r,n=r.length,today=day(Date.now());
+var tt=r.filter(function(x){return day(x.d)===today}).length;
+$("sToday").textContent=tt;
+var days={};r.forEach(function(x){days[day(x.d)]=1});
+var st=0,c=new Date();if(!days[day(c)])c.setDate(c.getDate()-1);
+while(days[day(c)]){st++;c.setDate(c.getDate()-1)}
+$("sStreak").textContent=st;
+$("sAvg").textContent=n?Math.round(r.reduce(function(a,x){return a+x.w},0)/n):"–";
+if(n>=6){var k=Math.min(5,Math.floor(n/2)),f=0,l=0;for(var i=0;i<k;i++){f+=r[i].w;l+=r[n-1-i].w}
+var g=Math.round((l-f)/k);$("sGain").textContent=(g>0?"+":"")+g}else $("sGain").textContent="–";
+var ch=$("chart");
+if(n<2){ch.innerHTML="";return}
+var pts=r.slice(-20),W=600,H=170,pad=28,mx=Math.max.apply(null,pts.map(function(x){return x.w}))+5;
+var xs=function(i){return pad+i*(W-2*pad)/Math.max(pts.length-1,1)},ys=function(v){return H-pad-v/mx*(H-2*pad)};
+var path=pts.map(function(p,i){return(i?"L":"M")+xs(i).toFixed(1)+" "+ys(p.w).toFixed(1)}).join(" ");
+var dots=pts.map(function(p,i){return'<circle cx="'+xs(i).toFixed(1)+'" cy="'+ys(p.w).toFixed(1)+'" r="3.5" fill="var(--accent)"/>'}).join("");
+ch.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="WPM of your last '+pts.length+' tests"><text x="'+pad+'" y="16" font-size="12" fill="var(--soft)">WPM, last '+pts.length+' tests (max '+mx+')</text><line x1="'+pad+'" y1="'+(H-pad)+'" x2="'+(W-pad)+'" y2="'+(H-pad)+'" stroke="var(--line)"/><path d="'+path+'" fill="none" stroke="var(--accent)" stroke-width="2.5"/>'+dots+'</svg>';
+}
+var ML=["Small daily practice beats one long session.","Accuracy first. Speed follows.","Every test is a chance to beat yesterday.","Slow is smooth, and smooth is fast.","Your fingers learn what you repeat.","Five minutes today keeps the streak alive.","Mistakes show you what to practise next.","Look a word ahead, not at your hands.","Consistency is the fastest shortcut.","Beat your last score by just one WPM."],mi=new Date().getDate();
+function ml(){$("lQuote").textContent=ML[mi%ML.length]}
+function land(){
+var d=load(),r=d.r,today=day(Date.now()),days={};r.forEach(function(x){days[day(x.d)]=1});
+var st=0,c=new Date();if(!days[day(c)])c.setDate(c.getDate()-1);while(days[day(c)]){st++;c.setDate(c.getDate()-1)}
+var bw=0;r.forEach(function(x){if(x.w>bw)bw=x.w});
+var tt=r.filter(function(x){return day(x.d)===today}).length;
+$("lStreak").textContent=st;$("lToday").textContent=Math.min(tt,3)+"/3";
+$("lBar").style.width=Math.min(100,tt/3*100)+"%";
+var wk="",nm=["S","M","T","W","T","F","S"];
+for(var i=6;i>=0;i--){var q=new Date();q.setDate(q.getDate()-i);var on=days[day(q)];wk+='<span class="dot'+(on?" on":"")+'" aria-label="'+(on?"practised":"no practice")+'"><i></i>'+nm[q.getDay()]+'</span>'}
+$("lWeek").innerHTML=wk;
+var m;
+if(!r.length)m="Take your first test in about a minute. No account needed.";
+else if(tt>=3)m="Daily goal done. Can you beat your best of "+bw+" WPM?";
+else if(!days[today])m=st?"Your "+st+"-day streak ends tonight unless you type today.":"Type today to start a new streak.";
+else m="Good start. "+(3-tt)+" more test"+(3-tt>1?"s":"")+" to reach today’s goal. Your best is "+bw+" WPM.";
+$("lMsg").textContent=m;ml();
+}
+function enter(){document.body.classList.remove("onland");$("land").hidden=true;$("app").hidden=false;window.scrollTo(0,0);reset()}
+$("goGuest").onclick=enter;$("goGuest2").onclick=enter;
+$("goLogin").onclick=function(){$("lLogin").hidden=false};
+$("mlBtn").onclick=function(){mi++;ml()};
+$("home").onclick=function(){document.body.classList.add("onland");$("app").hidden=true;$("land").hidden=false;land();window.scrollTo(0,0)};
+$("again").onclick=reset;$("retry").onclick=reset;
+document.addEventListener("keydown",function(e){if($("app").hidden)return;var f=document.activeElement===$("inp");if(e.key==="Escape"){e.preventDefault();same=true;reset()}else if(e.key==="Tab"&&(f||done)){e.preventDefault();reset()}});
+document.addEventListener("mousemove",function(){document.body.classList.remove("typing")});
+$("thm").onclick=function(){var r=document.documentElement,c=r.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"),n=c==="dark"?"light":"dark";r.setAttribute("data-theme",n);try{localStorage.setItem("tt_theme",n)}catch(e){}};
+$("cs").addEventListener("change",function(){dur=csv();this.value=dur;reset()});
+$("reset").onclick=function(){if(this.dataset.s!=="1"){this.dataset.s="1";this.textContent="Tap again to erase all progress";var me=this;setTimeout(function(){me.dataset.s="";me.textContent="Clear my progress"},3500);return}
+try{localStorage.removeItem(KEY)}catch(e){}this.dataset.s="";this.textContent="Clear my progress";render();reset()};
+loadPref();drawChips();render();var hh=location.hash.slice(1),he=EX.filter(function(e){return e.id===hh})[0];$("pills").appendChild(document.querySelector(".stats"));if(he){setExam(he);enter()}else{reset();land()}
+})();
+</script>
+<footer class="sf"><a href="ssc-chsl-typing-test.html">SSC CHSL</a><a href="cpct-typing-test.html">CPCT</a><a href="railway-typist-typing-test.html">Railway</a><a href="court-clerk-typing-test.html">Court clerk</a><a href="guides.html">Guides</a><br><a href="privacy-policy.html">Privacy Policy</a> <a href="terms.html">Terms of Use</a> <a href="disclaimer.html">Disclaimer</a> <a href="about.html">About</a> <a href="contact.html">Contact</a></footer></body>
+</html>
